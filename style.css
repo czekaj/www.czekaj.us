@@ -264,7 +264,11 @@ h1 {
 .notice-wordmark {
   font-family: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.04em;
+}
+
+.wordmark-noticed {
+  color: hsl(265 90% 72%);
 }
 
 .tagline {
@@ -313,17 +317,16 @@ h1 {
 }
 
 .current-work a {
-  color: var(--accent-purple);
-  text-decoration: underline;
-  text-decoration-color: hsl(265 70% 45% / 40%);
+  color: inherit;
+  text-decoration: none;
   text-underline-offset: 3px;
   font-weight: 700;
   transition: all 0.2s ease;
 }
 
 .current-work a:hover {
-  color: var(--accent-violet);
-  text-decoration-color: var(--accent-violet);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 /* Products Section */
@@ -360,16 +363,6 @@ h1 {
   font-size: 0.9rem;
   font-weight: 600;
   transition: all 0.25s ease;
-}
-
-.product-link .external-icon {
-  width: 8px;
-  height: 8px;
-  opacity: 0.5;
-  flex-shrink: 0;
-  align-self: flex-start;
-  margin-top: 2px;
-  margin-left: -2px;
 }
 
 /* Branded product link variants */
@@ -439,14 +432,13 @@ h1 {
   box-shadow: 0 4px 14px hsl(265 50% 20% / 35%), 0 1px 2px hsl(0 0% 0% / 20%);
 }
 
+.product-link--notice .notice-wordmark {
+  letter-spacing: 0.12em;
+}
+
 .product-link--notice .product-icon {
   width: 26px;
   height: 26px;
-}
-
-.product-link--notice .external-icon {
-  width: 10px;
-  height: 10px;
 }
 
 .product-link--notice:hover {
