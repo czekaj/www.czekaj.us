@@ -6,6 +6,16 @@
 /* Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Exo:wght@300;400;500&display=swap");
 
+/* Notice wordmark font — variable typeface, served locally, used ONLY for the "Notice" wordmark */
+@font-face {
+  font-family: "Geist";
+  src: url("assets/fonts/StackSansNotch-Variable.woff2") format("woff2-variations"),
+       url("assets/fonts/StackSansNotch-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==========================================================================
    CSS Custom Properties
    ========================================================================== */
@@ -249,6 +259,14 @@ h1 {
   line-height: 1.1;
 }
 
+/* Notice wordmark — scoped use of Notice's brand font (Geist / StackSansNotch).
+   Applies to the literal word "Notice" wherever it appears as the brand wordmark. */
+.notice-wordmark {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
 .tagline {
   font-family: "Exo", system-ui, sans-serif;
   font-weight: 500;
@@ -295,17 +313,17 @@ h1 {
 }
 
 .current-work a {
-  color: hsl(0 0% 92%);
-  text-decoration: none;
-  font-weight: 600;
-  text-shadow: 0 1px 2px hsl(0 0% 0% / 30%);
+  color: var(--accent-purple);
+  text-decoration: underline;
+  text-decoration-color: hsl(265 70% 45% / 40%);
+  text-underline-offset: 3px;
+  font-weight: 700;
   transition: all 0.2s ease;
 }
 
 .current-work a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--accent-green);
+  color: var(--accent-violet);
+  text-decoration-color: var(--accent-violet);
 }
 
 /* Products Section */
@@ -406,6 +424,37 @@ h1 {
   border-color: hsl(0 0% 100% / 50%);
   color: hsl(0 0% 100%);
   box-shadow: 0 4px 16px hsl(330 55% 40% / 35%);
+}
+
+.product-link--notice {
+  /* Notice is the focal CTA — sized larger than the base product link */
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  gap: 12px;
+  background: linear-gradient(135deg, hsl(230 20% 12%) 0%, hsl(265 30% 18%) 100%);
+  border-color: hsl(265 50% 35% / 60%);
+  color: hsl(0 0% 95%);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px hsl(265 50% 20% / 35%), 0 1px 2px hsl(0 0% 0% / 20%);
+}
+
+.product-link--notice .product-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.product-link--notice .external-icon {
+  width: 10px;
+  height: 10px;
+}
+
+.product-link--notice:hover {
+  background: linear-gradient(135deg, hsl(230 25% 16%) 0%, hsl(265 40% 25%) 100%);
+  border-color: var(--accent-purple);
+  color: hsl(0 0% 100%);
+  box-shadow: 0 8px 24px hsl(265 50% 25% / 50%), 0 2px 6px hsl(0 0% 0% / 25%);
+  transform: translateY(-1px);
 }
 
 .product-icon {
@@ -570,9 +619,20 @@ h1 {
     font-size: 0.85rem;
   }
 
+  .product-link--notice {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    gap: 10px;
+  }
+
   .product-icon {
     width: 18px;
     height: 18px;
+  }
+
+  .product-link--notice .product-icon {
+    width: 22px;
+    height: 22px;
   }
 
   .photo {
