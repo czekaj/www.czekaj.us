@@ -419,6 +419,19 @@ h1 {
   box-shadow: 0 4px 16px hsl(330 55% 40% / 35%);
 }
 
+.product-link--nom {
+  background: linear-gradient(135deg, #fbbf24 0%, #f5832c 100%);
+  border-color: hsl(0 0% 100% / 30%);
+  color: hsl(163 26% 16%);
+}
+
+.product-link--nom:hover {
+  background: linear-gradient(135deg, #ffc93d 0%, #ff8f3d 100%);
+  border-color: hsl(0 0% 100% / 50%);
+  color: hsl(163 26% 16%);
+  box-shadow: 0 4px 16px hsl(28 90% 45% / 35%);
+}
+
 .product-link--notice {
   /* Notice is the focal CTA — sized larger than the base product link */
   padding: 14px 28px;
