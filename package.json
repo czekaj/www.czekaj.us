@@ -1,0 +1,15 @@
+{
+  "name": "www-czekaj-us",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/preview.mjs",
+    "test": "npm run build && node --test scripts/site.test.mjs",
+    "check:workers": "npm run build && cf deploy dist --dry-run"
+  },
+  "devDependencies": {
+    "cf": "1.1.0",
+    "miniflare": "5.20261210.1"
+  }
+}
