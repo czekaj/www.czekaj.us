@@ -344,12 +344,6 @@ h3 a:focus-visible::after {
   background: #1d385a;
   text-decoration: none;
 }
-@container (max-width: 235px) {
-  .source {
-    align-self: end;
-    margin: 7px;
-  }
-}
 .about {
   border-top: 1px solid var(--line);
   margin-top: 58px;
@@ -552,6 +546,14 @@ footer nav {
   }
   footer nav {
     gap: 16px;
+  }
+}
+@container (max-width: 164px) {
+  .source {
+    padding-inline: 5px;
+  }
+  .source svg {
+    display: none;
   }
 }
 @media (max-width: 475px) {
