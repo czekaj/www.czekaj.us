@@ -1,6 +1,6 @@
 import { Miniflare } from "miniflare";
 import { parseArgs } from "node:util";
-import config from "../cloudflare.config.ts";
+import config from "../wrangler.json" with { type: "json" };
 
 export function createPreview(host = "127.0.0.1", port = 0) {
   return new Miniflare({
@@ -10,7 +10,11 @@ export function createPreview(host = "127.0.0.1", port = 0) {
     enableDevRegistry: false,
     workers: [
       {
-        config: { ...config.worker, assets: { directory: "dist" } },
+        config: {
+          name: config.name,
+          compatibilityDate: config.compatibility_date,
+          assets: config.assets,
+        },
         // Miniflare requires a script even when static assets handle every request.
         legacy: { serviceWorkerScript: 'addEventListener("fetch", () => {})' },
       },
