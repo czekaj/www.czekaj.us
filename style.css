@@ -131,7 +131,13 @@ nav a {
   min-height: 44px;
 }
 .follow {
+  display: block;
+  line-height: 44px;
   white-space: nowrap;
+}
+.follow span {
+  font-size: 1.16em;
+  line-height: 1;
 }
 .hero {
   position: relative;
@@ -542,7 +548,7 @@ footer .follow {
 }
 @media (max-width: 475px) {
   header nav a[href="#background"],
-  footer nav span {
+  footer nav svg + span {
     display: none;
   }
   footer nav {
