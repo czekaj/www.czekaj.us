@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createPreview } from "./preview.mjs";
+
+const home = "https://www.czekaj.us/";
 
 test("Workers serves the public page, its assets and the shared social image", async (t) => {
   const preview = createPreview();
@@ -8,12 +11,13 @@ test("Workers serves the public page, its assets and the shared social image", a
   const request = (path) => preview.dispatchFetch("http://localhost" + path);
   const page = await request("/");
   assert.equal(page.status, 200);
+  assert.doesNotMatch(page.headers.get("x-robots-tag") ?? "", /noindex|none/i);
   const html = await page.text();
   const image = html.match(/property="og:image"\s+content="([^"]+)"/)?.[1];
   const twitter = html.match(/name="twitter:image"\s+content="([^"]+)"/)?.[1];
   assert.ok(image);
   assert.equal(twitter, image);
-  assert.equal(new URL(image).origin, "https://www.czekaj.us");
+  assert.equal(new URL(image).origin, new URL(home).origin);
 
   const css = await (await request("/style.css")).text();
   const paths = new Set([
@@ -39,5 +43,61 @@ test("Workers serves the public page, its assets and the shared social image", a
     "/scripts/build.mjs",
   ]) {
     assert.equal((await request(path)).status, 404, path);
+  }
+});
+
+test("Search, social previews and the sitemap identify the same profile", async () => {
+  const html = await readFile("dist/index.html", "utf8");
+  const robots = await readFile("dist/robots.txt", "utf8");
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  assert.match(robots, /User-agent: \*\s+Allow: \/\s*$/im);
+  assert.doesNotMatch(robots, /^Disallow:[ \t]*\/[ \t]*$/im);
+  assert.ok(robots.includes("Sitemap: " + home + "sitemap.xml"));
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)];
+  assert.deepEqual(urls.map((match) => match[1]), [home]);
+  assert.equal(html.match(/rel="canonical"\s+href="([^"]+)"/)?.[1], home);
+
+  const tags = html.matchAll(
+    /<meta\s+(?:name|property)="([^"]+)"\s+content="([^"]+)"/g,
+  );
+  const meta = Object.fromEntries([...tags].map(([, key, value]) => [key, value]));
+  assert.doesNotMatch(meta.robots, /noindex|nosnippet|none/i);
+  assert.equal(meta["og:url"], home);
+  const data = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+  assert.ok(data, "Missing JSON-LD profile");
+  const graph = JSON.parse(data[1])["@graph"];
+  const site = graph.find((node) => node["@type"] === "WebSite");
+  const profile = graph.find((node) => node["@type"] === "ProfilePage");
+  assert.equal(profile.isPartOf["@id"], site["@id"]);
+  assert.equal(profile.url, home);
+  assert.equal(site.url, home);
+  const person = profile.mainEntity;
+  assert.equal(person["@type"], "Person");
+  assert.equal(person.name, meta.author);
+  assert.equal(person.alternateName, meta["twitter:creator"]);
+  assert.equal(profile.name, html.match(/<title>([^<]+)<\/title>/)[1]);
+  assert.equal(profile.description, meta.description);
+  for (const key of ["og", "twitter"]) {
+    assert.equal(meta[key + ":title"], profile.name);
+    assert.equal(meta[key + ":description"], profile.description);
+  }
+
+  // Check the static HTML a crawler gets, without requesting any project sites.
+  const cards = [...html.matchAll(/<li class="project" id="([^"]+)">([\s\S]*?)<\/li>/g)];
+  assert.ok(cards.length > 0);
+  assert.equal(cards.length, html.match(/class="project"/g).length);
+  assert.equal(new Set(cards.map(([, id]) => id)).size, cards.length);
+  assert.equal(cards.length, profile.mentions.length);
+  for (const [, id, card] of cards) {
+    const work = profile.mentions.find((item) => item["@id"] === home + "#" + id);
+    assert.ok(work, "Missing project data for " + id);
+    const [, href, name] = card.match(/<h3>\s*<a\s+href="([^"]+)"[^>]*>([^<]+)/);
+    const url = new URL(href);
+    url.search = "";
+    assert.equal(work.url, url.href);
+    assert.equal(work.name, name.trim());
+    assert.equal(work.creator["@id"], person["@id"]);
+    const repo = card.match(/class="source"\s+href="([^"]+)"/)?.[1];
+    assert.equal(work.hasPart?.codeRepository, repo);
   }
 });

@@ -165,6 +165,7 @@ nav a {
 }
 .vegas-view img {
   position: absolute;
+  width: auto;
   height: calc(100% - 32px);
   max-width: none;
   top: 48px;

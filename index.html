@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lucas Czekaj — Founder &amp; Engineer</title>
+    <title>Lucas Czekaj — Founder and engineer behind Notice and Ntasks</title>
     <meta name="author" content="Lucas Czekaj" />
     <meta
       name="description"
-      content="I built Notice, an open-source Product Harness for AI agents, and Ntasks, a shared task list for people and agents. Explore my projects and the story behind them."
+      content="Lucas Czekaj builds Notice, an open-source Product Harness for AI agents, and Ntasks, a shared task list for people and agents."
     />
+    <meta name="robots" content="max-image-preview:large" />
     <meta name="theme-color" content="#081323" />
     <link rel="canonical" href="https://www.czekaj.us/" />
     <link rel="icon" href="assets/lc.svg" type="image/svg+xml" />
@@ -28,10 +29,13 @@
     <meta property="og:url" content="https://www.czekaj.us/" />
     <meta property="profile:first_name" content="Lucas" />
     <meta property="profile:last_name" content="Czekaj" />
-    <meta property="og:title" content="Lucas Czekaj — Founder &amp; Engineer" />
+    <meta
+      property="og:title"
+      content="Lucas Czekaj — Founder and engineer behind Notice and Ntasks"
+    />
     <meta
       property="og:description"
-      content="I built Notice, an open-source Product Harness for AI agents, and Ntasks, a shared task list for people and agents. Explore my projects and the story behind them."
+      content="Lucas Czekaj builds Notice, an open-source Product Harness for AI agents, and Ntasks, a shared task list for people and agents."
     />
     <meta
       property="og:image"
@@ -50,11 +54,11 @@
     <meta name="twitter:creator" content="@0xLCZ" />
     <meta
       name="twitter:title"
-      content="Lucas Czekaj — Founder &amp; Engineer"
+      content="Lucas Czekaj — Founder and engineer behind Notice and Ntasks"
     />
     <meta
       name="twitter:description"
-      content="I built Notice, an open-source Product Harness for AI agents, and Ntasks, a shared task list for people and agents. Explore my projects and the story behind them."
+      content="Lucas Czekaj builds Notice, an open-source Product Harness for AI agents, and Ntasks, a shared task list for people and agents."
     />
     <meta
       name="twitter:image"
@@ -68,39 +72,121 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "https://www.czekaj.us/#lucas",
-        "name": "Lucas Czekaj",
-        "givenName": "Lucas",
-        "familyName": "Czekaj",
-        "url": "https://www.czekaj.us/",
-        "image": "https://www.czekaj.us/assets/lucas_czekaj.jpg",
-        "description": "Founder and engineer behind Notice and Ntasks. Previously founded Peppermint and led Fresh Funds at Instacart. Named inventor on eight AI patents.",
-        "jobTitle": "Founder & CTO",
-        "worksFor": {
-          "@type": "Organization",
-          "@id": "https://www.notice.cx/#org",
-          "name": "Notice",
-          "url": "https://www.notice.cx/",
-          "description": "An open-source Product Harness that helps AI agents decide what to change and measure the results."
-        },
-        "address": [
+        "@graph": [
           {
-            "@type": "PostalAddress",
-            "addressLocality": "San Francisco",
-            "addressCountry": "US"
+            "@type": "WebSite",
+            "@id": "https://www.czekaj.us/#website",
+            "name": "Lucas Czekaj",
+            "url": "https://www.czekaj.us/",
+            "publisher": { "@id": "https://www.czekaj.us/#lucas" }
           },
           {
-            "@type": "PostalAddress",
-            "addressLocality": "Las Vegas",
-            "addressCountry": "US"
+            "@type": "ProfilePage",
+            "@id": "https://www.czekaj.us/#profile",
+            "url": "https://www.czekaj.us/",
+            "name": "Lucas Czekaj — Founder and engineer behind Notice and Ntasks",
+            "description": "Lucas Czekaj builds Notice, an open-source Product Harness for AI agents, and Ntasks, a shared task list for people and agents.",
+            "isPartOf": { "@id": "https://www.czekaj.us/#website" },
+            "mainEntity": {
+              "@type": "Person",
+              "@id": "https://www.czekaj.us/#lucas",
+              "name": "Lucas Czekaj",
+              "givenName": "Lucas",
+              "familyName": "Czekaj",
+              "alternateName": "@0xLCZ",
+              "url": "https://www.czekaj.us/",
+              "image": "https://www.czekaj.us/assets/lucas_czekaj.jpg",
+              "description": "Founder and engineer behind Notice and Ntasks. Previously founded Peppermint and led Fresh Funds at Instacart. Named inventor on eight AI patents.",
+              "jobTitle": "Founder and engineer",
+              "worksFor": {
+                "@type": "Organization",
+                "@id": "https://www.notice.cx/#org",
+                "name": "Notice",
+                "url": "https://www.notice.cx/",
+                "description": "An open-source Product Harness that helps AI agents decide what to change and measure the results."
+              },
+              "homeLocation": [
+                { "@type": "City", "name": "San Francisco" },
+                { "@type": "City", "name": "Las Vegas" }
+              ],
+              "sameAs": [
+                "https://x.com/0xLCZ",
+                "https://github.com/czekaj",
+                "https://www.linkedin.com/in/lukaszczekaj/",
+                "https://mas.to/@lucas_us"
+              ]
+            },
+            "mentions": [
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#notice",
+                "name": "Notice",
+                "url": "https://www.notice.cx/",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" },
+                "hasPart": {
+                  "@type": "SoftwareSourceCode",
+                  "codeRepository": "https://github.com/notice-cx/NoticeOS"
+                }
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#ntasks",
+                "name": "Ntasks",
+                "url": "https://ntasks.notice.cx/",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" },
+                "hasPart": {
+                  "@type": "SoftwareSourceCode",
+                  "codeRepository": "https://github.com/notice-cx/Ntasks"
+                }
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#myplate",
+                "name": "MyPlate.food",
+                "url": "https://myplate.food/",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" }
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#nom",
+                "name": "Nom.now",
+                "url": "https://nom.now/",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" }
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#ndash",
+                "name": "Ndash",
+                "url": "https://www.notice.cx/ndash",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" },
+                "hasPart": {
+                  "@type": "SoftwareSourceCode",
+                  "codeRepository": "https://github.com/notice-cx/Ndash"
+                }
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#areacode",
+                "name": "AreaCode.fyi",
+                "url": "https://areacode.fyi/",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" }
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#fin",
+                "name": "Fin.codes",
+                "url": "https://fin.codes/",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" }
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://www.czekaj.us/#presidential-test",
+                "name": "Presidential Test",
+                "url": "https://presidentialtest.fitness/",
+                "creator": { "@id": "https://www.czekaj.us/#lucas" }
+              }
+            ]
           }
-        ],
-        "sameAs": [
-          "https://github.com/czekaj",
-          "https://www.linkedin.com/in/lukaszczekaj/",
-          "https://x.com/0xLCZ",
-          "https://mas.to/@lucas_us"
         ]
       }
     </script>
@@ -135,11 +221,19 @@
       <img
         class="skyline"
         src="assets/golden-gate.webp"
+        width="2022"
+        height="778"
         alt=""
         fetchpriority="high"
       />
       <div class="skyline vegas-view">
-        <img src="assets/las-vegas.webp" alt="" fetchpriority="low" />
+        <img
+          src="assets/las-vegas.webp"
+          width="1536"
+          height="1024"
+          alt=""
+          fetchpriority="low"
+        />
       </div>
       <header class="wrap">
         <a class="brand" href="./"
@@ -167,7 +261,7 @@
           >
         </nav>
       </header>
-      <div class="wrap bio">
+      <div class="wrap bio" id="lucas">
         <div class="greeting">
           <img
             src="assets/lucas_czekaj.jpg"
@@ -214,7 +308,7 @@
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">What I’m building</h2>
         <ul class="catalog" role="list">
-          <li class="project">
+          <li class="project" id="notice">
             <img
               src="assets/projects/notice.webp"
               alt=""
@@ -246,7 +340,7 @@
               >Open source</a
             >
           </li>
-          <li class="project">
+          <li class="project" id="ntasks">
             <img
               src="assets/projects/ntasks.webp"
               alt=""
@@ -261,8 +355,8 @@
               ></a>
             </h3>
             <p>
-              A shared task list that remembers your decisions across AI
-              sessions.
+              A shared task list for people and AI agents. It remembers your
+              decisions across sessions.
             </p>
             <a
               class="source"
@@ -275,7 +369,7 @@
               >Open source</a
             >
           </li>
-          <li class="project">
+          <li class="project" id="myplate">
             <img
               src="assets/projects/myplate.webp"
               alt=""
@@ -294,7 +388,7 @@
             </h3>
             <p>Meal plans, recipes and printable nutrition guides.</p>
           </li>
-          <li class="project">
+          <li class="project" id="nom">
             <img
               src="assets/projects/nom.webp"
               alt=""
@@ -313,7 +407,7 @@
             </h3>
             <p>Nutrition grades for fast food, from A to F.</p>
           </li>
-          <li class="project">
+          <li class="project" id="ndash">
             <img
               src="assets/projects/ndash.webp"
               alt=""
@@ -346,7 +440,7 @@
               >Open source</a
             >
           </li>
-          <li class="project">
+          <li class="project" id="areacode">
             <img
               src="assets/projects/areacode.webp"
               alt=""
@@ -366,7 +460,7 @@
               area code registry.
             </p>
           </li>
-          <li class="project">
+          <li class="project" id="fin">
             <img
               src="assets/projects/fin.webp"
               alt=""
@@ -386,7 +480,7 @@
               banks’ published data.
             </p>
           </li>
-          <li class="project">
+          <li class="project" id="presidential-test">
             <img
               src="assets/projects/presidential-test.webp"
               alt=""

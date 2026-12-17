@@ -15,7 +15,8 @@ Use Node 26.12 or later in the 26.x line and run `npm ci` once.
 
 ## Checks
 
-- `npm test` builds the site and checks asset delivery, share metadata and missing paths locally.
+- `npm test` builds the site and checks asset delivery, search and social metadata,
+  project links, crawler files and missing paths locally.
 - `npm run check:workers` runs the same tests followed by a Wrangler dry run
   for `www-czekaj-us`. It leaves the live site and DNS untouched.
 
