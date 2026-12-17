@@ -131,8 +131,6 @@ nav a {
   min-height: 44px;
 }
 .follow {
-  color: var(--highlight);
-  font-weight: 600;
   white-space: nowrap;
 }
 .hero {
