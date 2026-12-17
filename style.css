@@ -212,7 +212,7 @@ nav a {
   gap: 8px;
   width: fit-content;
   min-height: 44px;
-  margin: 4px 0 15px;
+  margin: 4px 0 28px;
   padding: 0;
   border: 0;
   background: none;
@@ -261,7 +261,7 @@ h1 span {
   max-width: min(54%, 616px);
 }
 .bio p + p {
-  margin-top: 18px;
+  margin-top: 24px;
 }
 .bio p a {
   font-weight: 555;
@@ -498,7 +498,7 @@ footer .follow {
   .pronunciation {
     font-size: 0.875rem;
     gap: 6px;
-    margin: 0 0 6px;
+    margin: 0 0 16px;
   }
   .greeting img {
     width: 46px;
@@ -513,7 +513,7 @@ footer .follow {
     max-width: 44ch;
   }
   .bio p + p {
-    margin-top: 13px;
+    margin-top: 18px;
   }
   main {
     padding-top: 22px;
