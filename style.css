@@ -90,23 +90,18 @@ a:hover {
   margin-inline: auto;
 }
 header,
-footer,
 .brand,
 nav,
 nav a,
 .greeting,
 .location,
 #switcher:not([hidden]),
-.mast,
 h3 a,
-.source,
-footer span {
+.source {
   display: flex;
   align-items: center;
 }
 header,
-footer,
-.mast,
 h3 a {
   justify-content: space-between;
 }
@@ -123,13 +118,10 @@ header {
 .brand {
   gap: 18px;
 }
-.brand span,
-.mast span {
+.brand span {
   font: 520 0.75rem/1.4 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.07em;
-}
-.brand span {
   color: #deedff;
   padding: 3px 0 3px 19px;
   border-left: 1px solid #dbe9ff65;
@@ -137,8 +129,7 @@ header {
 nav {
   gap: 32px;
 }
-nav a,
-footer span {
+nav a {
   gap: 6px;
 }
 nav a {
@@ -148,33 +139,58 @@ nav a {
   position: relative;
   isolation: isolate;
   background: linear-gradient(#07162a 60%, var(--night));
-  --scene: url("assets/golden-gate.webp");
   --position: center 74%;
+  --shade-end: 43%;
 }
-.hero.vegas {
-  --scene: url("assets/bg-vegas.jpg");
-  --position: 65% 52%;
+.skyline,
+.hero::before {
+  position: absolute;
+  inset: 0;
+}
+.skyline {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--position);
+  z-index: -2;
+}
+.vegas-view {
+  background: linear-gradient(#071b37, #0c2446 60%, var(--night));
+  overflow: hidden;
+  opacity: 0;
+}
+.vegas-view img {
+  position: absolute;
+  height: 86%;
+  max-width: none;
+  bottom: 4%;
+  right: clamp(-175px, 28vw - 394px, -52px);
+  mask-image:
+    linear-gradient(90deg, transparent, black 36%),
+    linear-gradient(transparent, black 10%, black 92%, transparent);
+  mask-composite: intersect;
+}
+.hero.vegas .vegas-view {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vegas-view {
+    transition: opacity 1.1s ease-in-out;
+  }
 }
 .hero::before {
   content: "";
-  position: absolute;
-  inset: 0;
   z-index: -1;
   background:
-    linear-gradient(0deg, var(--night), #081323db 4%, transparent 26%),
+    linear-gradient(0deg, var(--night), #081323db 5%, transparent 22%),
     linear-gradient(
       90deg,
       #07162ae6,
       #08192ee0 28%,
-      #07162abf 36%,
-      #07162a11 66%,
+      #07162abf var(--shade-end),
+      #07162a11 calc(var(--shade-end) + 23%),
       transparent
-    ),
-    var(--scene) var(--position) / cover no-repeat;
-}
-.hero.vegas::before {
-  background-color: #00133266;
-  background-blend-mode: normal, normal, multiply;
+    );
 }
 .bio {
   padding-block: 57px 72px;
@@ -228,10 +244,15 @@ h1 span {
   gap: 7px;
   color: #e4ecf8;
   font-size: 0.875rem;
+  text-shadow: 0 1px 4px #081323;
 }
 #switcher {
   gap: 7px;
   margin-left: 10px;
+}
+#rotation:not(.paused) .play,
+#rotation.paused .pause {
+  display: none;
 }
 button {
   display: grid;
@@ -252,19 +273,14 @@ button:hover {
 main {
   padding-top: 16px;
 }
-.mast {
+#projects-title {
   margin-bottom: 26px;
-  gap: 10px;
 }
 h2 {
   font-size: clamp(1.8rem, 1rem + 1.45vw, 2.45rem);
   letter-spacing: -0.037em;
   font-weight: 535;
   line-height: 1.1;
-}
-.mast span {
-  color: #adc0d9;
-  text-align: right;
 }
 .catalog {
   display: grid;
@@ -365,10 +381,9 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--soft);
   padding-block: 30px;
-  gap: 18px;
-  flex-wrap: wrap;
 }
 footer nav {
+  flex-wrap: wrap;
   gap: 22px;
 }
 @media (max-width: 1110px) {
@@ -386,6 +401,9 @@ footer nav {
   }
 }
 @media (max-width: 1050px) {
+  .hero {
+    --shade-end: 52%;
+  }
   .bio p {
     max-width: 58%;
   }
@@ -434,29 +452,30 @@ footer nav {
   }
   .hero {
     --position: 80% bottom;
-    --scene-height: max(280px, 54vw);
-    --space: max(192px, 37vw);
+    --scene-height: max(280px, 82vw);
+    --space: max(210px, 65vw);
   }
+  .skyline,
   .hero::before {
     top: auto;
     height: var(--scene-height);
-    background:
-      linear-gradient(
-        #07162a,
-        #07162aea calc(100% - var(--space)),
-        transparent calc(100% - var(--space) + 56px),
-        transparent 72%,
-        #081323a8 calc(100% - 36px),
-        var(--night)
-      ),
-      var(--scene) var(--position) / cover no-repeat;
   }
-  .hero.vegas {
-    --position: 60% bottom;
-    --scene-height: max(300px, 66vw);
+  .hero::before {
+    background: linear-gradient(
+      #07162a,
+      #07162aea calc(100% - var(--space)),
+      transparent calc(100% - var(--space) + 56px),
+      transparent calc(100% - 66px),
+      #081323a8 calc(100% - 28px),
+      var(--night)
+    );
   }
-  .hero.vegas::before {
-    background-blend-mode: normal, multiply;
+  .vegas-view img {
+    height: auto;
+    width: 100%;
+    right: 0;
+    bottom: 9px;
+    mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
   }
   .bio {
     padding-block: 31px var(--space);
@@ -481,7 +500,7 @@ footer nav {
     margin-top: 13px;
   }
   .location {
-    bottom: 14px;
+    bottom: 3px;
     right: 5%;
     font-size: 0.75rem;
   }
@@ -491,11 +510,8 @@ footer nav {
   main {
     padding-top: 22px;
   }
-  .mast {
+  #projects-title {
     margin-bottom: 17px;
-  }
-  .mast span {
-    font-size: 0.625rem;
   }
   h2 {
     font-size: clamp(1.52rem, 0.91rem + 2.9vw, 2rem);
@@ -542,7 +558,6 @@ footer nav {
   }
   footer {
     padding-block: 24px;
-    gap: 14px;
   }
   footer nav {
     gap: 16px;
@@ -581,9 +596,6 @@ footer nav {
 @media (max-width: 310px) {
   .catalog {
     grid-template-columns: 1fr;
-  }
-  .mast {
-    flex-wrap: wrap;
   }
   header {
     flex-wrap: wrap;

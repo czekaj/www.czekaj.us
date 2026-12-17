@@ -11,7 +11,7 @@ const files = [
   "assets/lucas_czekaj.jpg",
   "assets/lucas-czekaj-midnight.jpg",
   "assets/golden-gate.webp",
-  "assets/bg-vegas.jpg",
+  "assets/las-vegas.webp",
   "assets/fonts/inter.woff2",
   "assets/fonts/mono.woff2",
   "assets/fonts/Inter-LICENSE.txt",

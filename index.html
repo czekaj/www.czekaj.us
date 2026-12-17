@@ -19,7 +19,6 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="assets/golden-gate.webp" as="image" />
     <link rel="stylesheet" href="style.css" />
     <script src="site.js" defer></script>
 
@@ -135,6 +134,15 @@
     </svg>
     <a href="#projects" class="skip">Skip to projects</a>
     <div class="hero">
+      <img
+        class="skyline"
+        src="assets/golden-gate.webp"
+        alt=""
+        fetchpriority="high"
+      />
+      <div class="skyline vegas-view">
+        <img src="assets/las-vegas.webp" alt="" fetchpriority="low" />
+      </div>
       <header class="wrap">
         <a class="brand" href="./"
           ><svg
@@ -210,8 +218,20 @@
       </div>
       <div class="location" role="group" aria-label="City view">
         <svg width="16" height="16" aria-hidden="true"><use href="#pin" /></svg>
-        <span id="city" aria-live="polite">San Francisco, CA</span>
+        <span id="city">San Francisco, CA</span>
         <div id="switcher" hidden>
+          <button type="button" id="rotation" aria-label="Pause city rotation">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z" />
+              <path class="play" d="M5 2.5v11L14 8z" />
+            </svg>
+          </button>
           <button type="button" aria-label="Previous city" data-city-switch>
             <svg width="17" height="17" aria-hidden="true">
               <use href="#arrow" transform="rotate(180 8.5 8.5)" />
@@ -226,10 +246,7 @@
     </div>
     <main class="wrap">
       <section id="projects" aria-labelledby="projects-title">
-        <div class="mast">
-          <h2 id="projects-title">What I’m building</h2>
-          <span>08 projects</span>
-        </div>
+        <h2 id="projects-title">What I’m building</h2>
         <ul class="catalog" role="list">
           <li class="project">
             <img
@@ -349,8 +366,8 @@
               ></a>
             </h3>
             <p>
-              See your startup’s traffic and revenue on TV, or switch to weather,
-              calendars and live video.
+              See your startup’s traffic and revenue on TV, or switch to
+              weather, calendars and live video.
             </p>
             <a
               class="source"
@@ -436,10 +453,6 @@
       </section>
     </main>
     <footer class="wrap">
-      <span
-        ><svg width="16" height="16" aria-hidden="true"><use href="#pin" /></svg
-        >San Francisco &amp; Las Vegas</span
-      >
       <nav aria-label="Social profiles">
         <a href="https://github.com/czekaj" rel="me noopener" target="_blank"
           >GitHub
