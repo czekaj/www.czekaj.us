@@ -7,6 +7,7 @@ const files = [
   "site.js",
   "sitemap.xml",
   "robots.txt",
+  "fdbe2c4bdf5af2c1df020c863b36cb06.txt", // IndexNow ownership verification
   "assets/lc.svg",
   "assets/lucas_czekaj.jpg",
   "assets/lucas-czekaj-midnight.jpg",

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createPreview } from "./preview.mjs";
 
@@ -18,6 +18,15 @@ test("Workers serves the public page, its assets and the shared social image", a
   assert.ok(image);
   assert.equal(twitter, image);
   assert.equal(new URL(image).origin, new URL(home).origin);
+
+  const keys = (await readdir("dist")).filter((file) =>
+    /^[a-f0-9]{32}\.txt$/.test(file),
+  );
+  assert.equal(keys.length, 1, "Expected one IndexNow verification file");
+  const verification = await request("/" + keys[0]);
+  assert.equal(verification.status, 200);
+  assert.match(verification.headers.get("content-type"), /^text\/plain/);
+  assert.equal(await verification.text(), keys[0].slice(0, -4));
 
   const css = await (await request("/style.css")).text();
   const paths = new Set([
