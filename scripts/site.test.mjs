@@ -95,20 +95,27 @@ test("Search, social previews and the sitemap identify the same profile", async 
   }
 
   // Check the static HTML a crawler gets, without requesting any project sites.
-  const cards = [...html.matchAll(/<li class="project" id="([^"]+)">([\s\S]*?)<\/li>/g)];
-  assert.ok(cards.length > 0);
-  assert.equal(cards.length, html.match(/class="project"/g).length);
-  assert.equal(new Set(cards.map(([, id]) => id)).size, cards.length);
+  const cards = [...html.matchAll(/<li class="(project|tool)" id="([^"]+)">([\s\S]*?)<\/li>/g)];
+  assert.ok(cards.some(([, kind]) => kind === "project"));
+  assert.ok(cards.some(([, kind]) => kind === "tool"));
+  assert.equal(cards.length, html.match(/class="(?:project|tool)"/g).length);
+  assert.equal(new Set(cards.map(([, , id]) => id)).size, cards.length);
   assert.equal(cards.length, profile.mentions.length);
-  for (const [, id, card] of cards) {
+  for (const [, kind, id, card] of cards) {
     const work = profile.mentions.find((item) => item["@id"] === home + "#" + id);
     assert.ok(work, "Missing project data for " + id);
     const [, href, name] = card.match(/<h3>\s*<a\s+href="([^"]+)"[^>]*>([^<]+)/);
     const url = new URL(href);
     url.search = "";
-    assert.equal(work.url, url.href);
     assert.equal(work.name, name.trim());
     assert.equal(work.creator["@id"], person["@id"]);
+    if (kind === "tool") {
+      assert.equal(work["@type"], "SoftwareSourceCode");
+      assert.equal(work.codeRepository, url.href);
+      assert.match(url.href, /^https:\/\/github\.com\/[^/]+\/[^/]+$/);
+      continue;
+    }
+    assert.equal(work.url, url.href);
     const repo = card.match(/class="source"\s+href="([^"]+)"/)?.[1];
     assert.equal(work.hasPart?.codeRepository, repo);
   }
