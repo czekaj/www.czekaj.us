@@ -205,7 +205,35 @@ nav a {
 }
 .greeting {
   gap: 23px;
-  margin-bottom: 24px;
+}
+.pronunciation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  margin: 4px 0 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-wrap: balance;
+  cursor: pointer;
+}
+.pronunciation:hover,
+.pronunciation.playing {
+  color: white;
+}
+.pronunciation:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pronunciation .check-eye {
+  width: 2.8em;
+  height: auto;
 }
 .greeting img {
   border-radius: 50%;
@@ -235,14 +263,14 @@ h1 span {
 .bio p + p {
   margin-top: 18px;
 }
-.bio a {
+.bio p a {
   font-weight: 555;
   color: white;
   text-decoration: underline;
   text-decoration-color: #bcd3f38c;
   text-decoration-thickness: 1px;
 }
-.bio a:hover {
+.bio p a:hover {
   text-decoration-color: var(--highlight);
 }
 main {
@@ -466,7 +494,11 @@ footer .follow {
   }
   .greeting {
     gap: 12px;
-    margin-bottom: 14px;
+  }
+  .pronunciation {
+    font-size: 0.875rem;
+    gap: 6px;
+    margin: 0 0 6px;
   }
   .greeting img {
     width: 46px;
@@ -561,6 +593,10 @@ footer .follow {
   }
 }
 @media (max-width: 370px) {
+  .pronunciation {
+    font-size: 0.8125rem;
+    gap: 4px;
+  }
   .catalog {
     column-gap: 12px;
   }

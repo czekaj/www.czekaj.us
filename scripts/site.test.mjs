@@ -42,6 +42,9 @@ test("Workers serves the public page, its assets and the shared social image", a
   for (const path of paths) {
     const response = await request(path);
     assert.equal(response.status, 200, path);
+    if (path.endsWith(".mp3")) {
+      assert.match(response.headers.get("content-type"), /^audio\/mpeg/);
+    }
     assert.ok((await response.arrayBuffer()).byteLength > 0, path);
   }
 
