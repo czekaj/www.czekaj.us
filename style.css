@@ -94,8 +94,6 @@ header,
 nav,
 nav a,
 .greeting,
-.location,
-#switcher:not([hidden]),
 h3 a,
 .source {
   display: flex;
@@ -106,8 +104,7 @@ h3 a {
   justify-content: space-between;
 }
 header,
-footer,
-button {
+footer {
   font-size: 0.9375rem;
   font-weight: 510;
 }
@@ -131,9 +128,12 @@ nav {
 }
 nav a {
   gap: 6px;
+  min-height: 44px;
 }
-nav a {
-  min-height: 36px;
+.follow {
+  color: var(--highlight);
+  font-weight: 600;
+  white-space: nowrap;
 }
 .hero {
   position: relative;
@@ -161,13 +161,15 @@ nav a {
 }
 .vegas-view img {
   position: absolute;
-  height: 86%;
+  height: calc(100% - 32px);
   max-width: none;
-  bottom: 4%;
-  right: clamp(-175px, 28vw - 394px, -52px);
+  top: 48px;
+  right: 0;
+  /* Keep the tower near the middle of the space beside the bio. */
+  transform: translateX(max(0px, 47% - 26vw));
   mask-image:
-    linear-gradient(90deg, transparent, black 36%),
-    linear-gradient(transparent, black 10%, black 92%, transparent);
+    linear-gradient(90deg, transparent, black 25%),
+    linear-gradient(transparent, black 10%);
   mask-composite: intersect;
 }
 .hero.vegas .vegas-view {
@@ -193,7 +195,8 @@ nav a {
     );
 }
 .bio {
-  padding-block: 57px 72px;
+  --extra-space: clamp(0px, 10vw - 144px, 48px);
+  padding-block: calc(57px + var(--extra-space)) calc(72px + var(--extra-space));
 }
 .greeting {
   gap: 23px;
@@ -236,39 +239,6 @@ h1 span {
 }
 .bio a:hover {
   text-decoration-color: var(--highlight);
-}
-.location {
-  position: absolute;
-  bottom: 40px;
-  right: max(5.5%, 50% - 640px);
-  gap: 7px;
-  color: #e4ecf8;
-  font-size: 0.875rem;
-  text-shadow: 0 1px 4px #081323;
-}
-#switcher {
-  gap: 7px;
-  margin-left: 10px;
-}
-#rotation:not(.paused) .play,
-#rotation.paused .pause {
-  display: none;
-}
-button {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  cursor: pointer;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid #ffffff50;
-  color: inherit;
-  background: #0d1b2c80;
-}
-button:hover {
-  background: #253a59;
-  border-color: #bcd3f3;
 }
 main {
   padding-top: 16px;
@@ -386,6 +356,17 @@ footer nav {
   flex-wrap: wrap;
   gap: 22px;
 }
+footer .follow {
+  margin-right: auto;
+}
+@media (min-width: 1921px) {
+  .vegas-view img {
+    right: calc(50% - 960px);
+    mask-image:
+      linear-gradient(90deg, transparent, black 25%, black 80%, transparent),
+      linear-gradient(transparent, black 10%);
+  }
+}
 @media (max-width: 1110px) {
   .catalog {
     gap: 32px 16px;
@@ -443,9 +424,6 @@ footer nav {
   header nav {
     gap: 17px;
   }
-  header nav a:last-child {
-    display: none;
-  }
   header,
   footer {
     font-size: 0.875rem;
@@ -473,8 +451,9 @@ footer nav {
   .vegas-view img {
     height: auto;
     width: 100%;
-    right: 0;
-    bottom: 9px;
+    top: auto;
+    bottom: 0;
+    transform: none;
     mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
   }
   .bio {
@@ -498,14 +477,6 @@ footer nav {
   }
   .bio p + p {
     margin-top: 13px;
-  }
-  .location {
-    bottom: 3px;
-    right: 5%;
-    font-size: 0.75rem;
-  }
-  #switcher {
-    margin-left: 5px;
   }
   main {
     padding-top: 22px;
@@ -572,8 +543,16 @@ footer nav {
   }
 }
 @media (max-width: 475px) {
-  header nav a:first-child {
+  header nav a[href="#background"],
+  footer nav span {
     display: none;
+  }
+  footer nav {
+    gap: 4px;
+  }
+  footer nav a {
+    min-width: 44px;
+    justify-content: center;
   }
 }
 @media (max-width: 370px) {

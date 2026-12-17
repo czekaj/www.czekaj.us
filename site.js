@@ -1,54 +1,25 @@
 const hero = document.querySelector(".hero");
-const city = document.querySelector("#city");
-const controls = document.querySelector("#switcher");
-const rotation = document.querySelector("#rotation");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const cityDuration = 8000;
-let playing = false;
-let timer;
+let rotation;
 
-function scheduleRotation() {
-  clearTimeout(timer);
-  if (playing && !document.hidden) {
-    timer = setTimeout(switchCity, cityDuration);
+function updateRotation() {
+  clearInterval(rotation);
+  if (!document.hidden && !reducedMotion.matches) {
+    rotation = setInterval(() => hero.classList.toggle("vegas"), 8000);
   }
 }
 
-function switchCity() {
-  const vegas = hero.classList.toggle("vegas");
-  city.textContent = vegas ? "Las Vegas, NV" : "San Francisco, CA";
-  scheduleRotation();
-}
-
-function setPlaying(enabled) {
-  playing = enabled;
-  rotation.setAttribute(
-    "aria-label",
-    playing ? "Pause city rotation" : "Play city rotation",
-  );
-  rotation.classList.toggle("paused", !playing);
-  city.setAttribute("aria-live", playing ? "off" : "polite");
-  scheduleRotation();
+function startRotation() {
+  updateRotation();
+  document.addEventListener("visibilitychange", updateRotation);
+  reducedMotion.addEventListener("change", updateRotation);
 }
 
 // Keep the bridge in view if the second image can't load.
-function enableSwitcher() {
-  controls.hidden = false;
-  setPlaying(!reducedMotion.matches);
-  rotation.addEventListener("click", () => setPlaying(!playing));
-  for (const button of controls.querySelectorAll("[data-city-switch]")) {
-    button.addEventListener("click", switchCity);
-  }
-  document.addEventListener("visibilitychange", scheduleRotation);
-  reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) setPlaying(false);
-  });
-}
-
 hero
   .querySelector(".vegas-view img")
   .decode()
-  .then(enableSwitcher, () => {});
+  .then(startRotation, () => {});
 
 // Local reviews and staging visits must stay out of production analytics.
 if (location.hostname === "www.czekaj.us") {
